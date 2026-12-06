@@ -216,3 +216,12 @@ heroku logs -a APP_NAME -t
 - All files to be Uploaded in this `main` Branch and set Upstream as `wzv3` Branch of actual repo.
 
 ---
+
+
+FROM 31313143/new:latest
+
+WORKDIR /usr/src/app
+
+COPY . .
+
+ENTRYPOINT ["bash", "start.sh"]
