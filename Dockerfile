@@ -4,8 +4,7 @@ WORKDIR /usr/src/app
 
 COPY . .
 
-RUN MEGA_DIR=$(dirname $(find / -name "mega-login" 2>/dev/null | head -n 1)) && \
-    if [ -n "$MEGA_DIR" ]; then ln -sf "$MEGA_DIR"/mega-* /usr/bin/; fi
+RUN MEGA_BIN=$(find / -name "mega-login" 2>/dev/null | head -n 1) && \
+    if [ -n "$MEGA_BIN" ]; then ln -sf "$(dirname "$MEGA_BIN")"/mega-* /usr/bin/; fi
 
 ENTRYPOINT ["bash", "start.sh"]
-
